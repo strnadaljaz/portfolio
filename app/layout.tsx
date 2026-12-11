@@ -20,11 +20,11 @@ export const metadata: Metadata = {
     keywords: ["Aljaž Strnad", "full-stack developer", "automation", "Next.js", "Python", "FastAPI", "FERI", "Maribor", "Slovenia"],
     authors: [{ name: "Aljaž Strnad", url: "https://strnadaljaz.si" }],
     creator: "Aljaž Strnad",
-    alternates: { canonical: "/" },
+    alternates: { canonical: "https://strnadaljaz.si" },
     openGraph: {
         type: "profile",
         locale: "en_US",
-        url: "/",
+        url: "https://strnadaljaz.si",
         siteName: "Aljaž Strnad — Portfolio",
         title: "Aljaž Strnad — Programmer & CS Student",
         description: "Full-stack developer and computer science student focused on automation, AI/ML, Next.js, Python, and FastAPI.",
@@ -42,6 +42,12 @@ export const metadata: Metadata = {
         title: "Aljaž Strnad — Programmer & CS Student",
         description: "Full-stack developer and computer science student focused on automation, AI/ML, Next.js, Python, and FastAPI.",
         images: ["/opengraph-image"],
+    },
+    other: {
+        "agent:description":
+            "Search Aljaž Strnad's public portfolio pages. Results include matching Markdown content, source links, and relevance scores.",
+        "agent:endpoint": "https://strnadaljaz.si/.well-known/search?q={query}",
+        "agent:method": "GET",
     },
     robots: {
         index: true,

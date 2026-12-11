@@ -1,0 +1,36 @@
+openapi: 3.1.1
+info:
+  title: Aljaž Strnad Portfolio Search API
+  version: 1.0.0
+  description: Public, read-only search over the portfolio and privacy policy.
+servers:
+  - url: https://strnadaljaz.si
+paths:
+  /.well-known/search:
+    get:
+      operationId: searchPublicPortfolio
+      summary: Search public portfolio content
+      description: Returns matching public content as Markdown with source URLs and relevance scores. No authentication is required.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Search query, up to 200 characters.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+      responses:
+        "200":
+          description: Matching results or a Markdown message indicating that no content matched.
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Markdown results with canonical source references and relevance scores between 0 and 1.
+        "400":
+          description: The query is missing, empty, too long, or contains unsupported control characters.
+          content:
+            text/plain:
+              schema:
+                type: string

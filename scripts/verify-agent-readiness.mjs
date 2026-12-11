@@ -1,0 +1,161 @@
+import assert from "node:assert/strict";
+
+const baseUrl = new URL(
+    process.argv[2] ?? process.env.AGENT_READY_BASE_URL ?? "http://127.0.0.1:3000"
+);
+const origin = baseUrl.origin;
+
+async function get(path, accept) {
+    const response = await fetch(new URL(path, origin), {
+        headers: accept ? { Accept: accept } : undefined,
+        redirect: "manual",
+    });
+    const body = await response.text();
+    return { response, body };
+}
+
+for (const path of ["/", "/privacy", "/blog"]) {
+    const { response, body } = await get(path, "text/html");
+    assert.equal(response.status, 200, `${path} should return HTTP 200`);
+    assert.match(
+        response.headers.get("content-type") ?? "",
+        /^text\/html\b/i,
+        `${path} should return HTML to browsers`
+    );
+    assert.match(response.headers.get("vary") ?? "", /\baccept\b/i);
+    const canonicalUrl = `https://strnadaljaz.si${path === "/" ? "" : path}`;
+    assert.ok(body.includes(`href="${canonicalUrl}"`), `${path} should expose its canonical URL`);
+    assert.match(body, /rel="canonical"/);
+    assert.match(
+        response.headers.get("content-signal") ?? "",
+        /ai-train=no,\s*search=yes,\s*ai-input=yes/
+    );
+    assert.match(response.headers.get("link") ?? "", /rel="canonical"/);
+    assert.match(body, /<title>[^<]+<\/title>/);
+    assert.match(body, /<meta name="description" content="[^"]+"/);
+    assert.equal((body.match(/<h1\b/g) ?? []).length, 1, `${path} should have one h1`);
+}
+
+const homepage = await get("/", "text/html");
+const structuredData = homepage.body.match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+);
+assert.ok(structuredData, "homepage should contain JSON-LD");
+const graph = JSON.parse(structuredData[1])["@graph"];
+assert.ok(graph.some((entry) => entry["@type"] === "Person"));
+assert.ok(graph.some((entry) => entry["@type"] === "WebSite"));
+assert.match(homepage.body, /name="agent:endpoint"/);
+assert.match(
+    homepage.body,
+    /content="https:\/\/strnadaljaz\.si\/\.well-known\/search\?q=\{query\}"/
+);
+assert.match(homepage.body, /name="agent:method" content="GET"/);
+
+const defaultHtml = await get("/");
+assert.match(defaultHtml.response.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+for (const path of ["/", "/privacy", "/blog"]) {
+    const { response, body } = await get(path, "text/markdown");
+    assert.equal(response.status, 200, `${path} Markdown variant should return HTTP 200`);
+    assert.match(
+        response.headers.get("content-type") ?? "",
+        /^text\/markdown;\s*charset=utf-8$/i
+    );
+    assert.match(response.headers.get("vary") ?? "", /\baccept\b/i);
+    assert.match(
+        response.headers.get("content-signal") ?? "",
+        /ai-train=no,\s*search=yes,\s*ai-input=yes/
+    );
+    assert.match(response.headers.get("link") ?? "", /rel="canonical"/);
+    assert.match(body, /^# /m, `${path} Markdown should have a heading`);
+    assert.doesNotMatch(body, /<html\b|<body\b/i, `${path} must not disguise HTML as Markdown`);
+    assert.match(body, /Canonical URL: https:\/\/strnadaljaz\.si(?:\/|$)/m);
+}
+
+const qZero = await get("/", "text/markdown;q=0");
+assert.equal(qZero.response.status, 406);
+const qWeighted = await get("/", "text/html;q=0.5, text/markdown;q=0.8");
+assert.match(qWeighted.response.headers.get("content-type") ?? "", /^text\/markdown\b/i);
+const qHtmlPreferred = await get("/", "text/html;q=0.9, text/markdown;q=0.5");
+assert.match(qHtmlPreferred.response.headers.get("content-type") ?? "", /^text\/html\b/i);
+const unsupportedType = await get("/", "application/json");
+assert.equal(unsupportedType.response.status, 406);
+const directMarkdown = await get("/markdown/home");
+assert.equal(directMarkdown.response.status, 200);
+assert.match(
+    directMarkdown.response.headers.get("content-type") ?? "",
+    /^text\/markdown;\s*charset=utf-8$/i
+);
+
+const links = homepage.response.headers.get("link") ?? "";
+assert.match(links, /rel="describedby"/);
+assert.match(links, /rel="alternate";\s*type="text\/markdown"/);
+assert.match(links, /https:\/\/strnadaljaz\.si\/llms\.txt/);
+assert.match(links, /<https:\/\/strnadaljaz\.si\/openapi\.yaml>; rel="service-desc"; type="text\/yaml"/);
+
+const robots = await get("/robots.txt");
+assert.equal(robots.response.status, 200);
+for (const crawler of [
+    "Googlebot",
+    "Bingbot",
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Google-Extended",
+]) {
+    assert.ok(robots.body.includes(crawler), `robots.txt should mention ${crawler}`);
+}
+assert.match(robots.body, /Content-Signal: ai-train=no, search=yes, ai-input=yes/);
+assert.match(
+    robots.body,
+    /User-Agent: GPTBot\nUser-Agent: ClaudeBot\nUser-Agent: Google-Extended\nDisallow: \/\nContent-Signal: ai-train=no/
+);
+assert.match(robots.body, /Sitemap: https:\/\/strnadaljaz\.si\/sitemap\.xml/);
+
+const sitemap = await get("/sitemap.xml");
+assert.equal(sitemap.response.status, 200);
+assert.match(sitemap.response.headers.get("content-type") ?? "", /application\/xml/i);
+assert.match(
+    sitemap.body,
+    /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset\b[\s\S]*<\/urlset>\s*$/
+);
+assert.match(sitemap.body, /<loc>https:\/\/strnadaljaz\.si<\/loc>/);
+assert.match(sitemap.body, /<loc>https:\/\/strnadaljaz\.si\/privacy<\/loc>/);
+assert.doesNotMatch(sitemap.body, /https:\/\/strnadaljaz\.si\/blog/);
+
+const llms = await get("/llms.txt");
+assert.equal(llms.response.status, 200);
+assert.match(llms.body, /https:\/\/strnadaljaz\.si\//);
+
+const apiCatalog = await get("/openapi.yaml");
+assert.equal(apiCatalog.response.status, 200);
+assert.match(apiCatalog.response.headers.get("content-type") ?? "", /^text\/yaml(?:;|$)/);
+assert.match(apiCatalog.body, /^openapi: 3\.1\.1/m);
+assert.match(apiCatalog.body, /\/\.well-known\/search:/);
+assert.match(apiCatalog.body, /name: q/);
+
+const search = await get("/.well-known/search?q=ISS%20Tracker");
+assert.equal(search.response.status, 200);
+assert.match(search.response.headers.get("content-type") ?? "", /^text\/markdown\b/i);
+assert.match(search.body, /ISS Tracker/);
+assert.match(search.body, /Source: <https:\/\/strnadaljaz\.si>/);
+assert.match(search.body, /Relevance score: 1\.00/);
+const emptySearch = await get("/.well-known/search");
+assert.equal(emptySearch.response.status, 400);
+const tooLongSearch = await get(`/.well-known/search?q=${"a".repeat(201)}`);
+assert.equal(tooLongSearch.response.status, 400);
+const missingSearch = await get("/.well-known/search?q=zxqvnonexistenttoken");
+assert.equal(missingSearch.response.status, 200);
+assert.match(missingSearch.body, /No matching public content was found/);
+
+for (const path of ["/markdown/not-a-page", "/not-a-page"]) {
+    const { response } = await get(path, "text/markdown");
+    assert.equal(response.status, 404, `${path} should not return a fake success page`);
+}
+
+console.log(`Agent-readiness HTTP checks passed for ${origin}.`);
+console.log("DNS, external scanner, Cloudflare Search for Agents, and deployment settings require external access.");

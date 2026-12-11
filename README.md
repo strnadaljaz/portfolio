@@ -9,7 +9,17 @@ Live: https://strnadaljaz.si
 
 ## Browser agent compatibility
 
-The portfolio is read-only and has no site-specific actions or forms to expose as browser-agent tools. Standard headings, links, and page navigation are the supported interface; WebMCP is not implemented because it adds no useful capability here and remains an early-preview browser feature.
+The portfolio is read-only and has no site-specific actions or forms to expose as browser-agent tools. Standard headings, links, page navigation, negotiated Markdown versions of the public pages, and the read-only `GET /.well-known/search?q=...` endpoint are the supported interface. Search returns Markdown excerpts, canonical source URLs, and relevance scores; its OpenAPI description is at `/openapi.yaml`. WebMCP, MCP, A2A, OAuth, and commerce protocols are not implemented because this site does not provide corresponding tools, agents, authenticated APIs, or checkout.
+
+`robots.txt` permits named search and user-triggered fetch crawlers, signals that search and live AI input are permitted but training is not, and blocks explicitly named training crawlers. Production responses also publish `Content-Signal` and RFC 8288 `Link` headers. Sitemap, Markdown negotiation, response headers, JSON-LD, and the published `llms.txt` can be checked locally with:
+
+```sh
+npm run build
+npm run start
+npm run verify:agent-ready
+```
+
+Set `AGENT_READY_BASE_URL` or pass a URL argument to verify a different deployment. DNS-AID is not advertised because this site does not operate an AI agent; DNS records require an external DNS-provider change.
 
 ---
 

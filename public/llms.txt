@@ -9,6 +9,11 @@ The portfolio is written in English. Its homepage is a single-page profile with 
 - [Portfolio homepage](https://strnadaljaz.si/): profile, selected projects, work experience, skills, education, achievements, and contact information.
 - [Privacy policy](https://strnadaljaz.si/privacy): analytics, hosting, and data-processing information.
 
+## Agent search
+
+- [Read-only search endpoint](https://strnadaljaz.si/.well-known/search?q={query}): GET a query in `q`; returns matching public content as Markdown with source URLs and relevance scores.
+- [OpenAPI description](https://strnadaljaz.si/openapi.yaml): machine-readable search endpoint documentation.
+
 ## Selected projects
 
 - **World Championship Match Preview** — AI application that predicts international football match outcomes. Uses Python, FastAPI, XGBoost, and Next.js; the model is described as trained on 5,000+ historical matches with approximately 60% accuracy. [Live demo](https://international-match-predictor.vercel.app/) · [Source code](https://github.com/strnadaljaz/world_cup_match_predictor)
@@ -36,4 +41,4 @@ The portfolio is written in English. Its homepage is a single-page profile with 
 
 Email: [aljaz.strnad@student.um.si](mailto:aljaz.strnad@student.um.si) · [GitHub](https://github.com/strnadaljaz) · [LinkedIn](https://linkedin.com/in/aljaz-strnad) · Maribor, Slovenia
 
-Canonical homepage: https://strnadaljaz.si/
+Canonical homepage: https://strnadaljaz.si
