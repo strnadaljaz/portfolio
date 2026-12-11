@@ -30,19 +30,19 @@ export const projects = [
         links: [{ label: "GitHub", href: "https://github.com/strnadaljaz/iss_tracker" }],
     },
     {
-        title: "Kokovit Webpage",
+        title: "Kokovit Webpage and Store",
         type: "web",
         description: "Built a webpage and web store for a local business, Kokovit.",
         tech: "Next.JS",
         links: [],
     },
-    {
-        title: "Raylib 3D Solar System",
-        type: "side project",
-        description: "A simple 3D solar system built with Raylib.",
-        tech: "C++ · Raylib · 3D",
-        links: [],
-    },
+    // {
+    //     title: "Raylib 3D Solar System",
+    //     type: "side project",
+    //     description: "A simple 3D solar system built with Raylib.",
+    //     tech: "C++ · Raylib · 3D",
+    //     links: [],
+    // },
     // {
     //     title: "TaskFall",
     //     type: "web app",
