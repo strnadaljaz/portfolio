@@ -7,6 +7,7 @@ const Navbar = () => {
 
     return (
         <nav
+            aria-label="Portfolio sections"
             className="reveal mt-12 flex flex-row flex-wrap gap-4 md:flex-col md:gap-1"
             style={{ transitionDelay: "180ms" }}
         >
@@ -16,7 +17,9 @@ const Navbar = () => {
                     <a
                         key={item.href}
                         href={item.href}
-                        className={`group flex items-center gap-3 py-1.5 font-mono text-xs transition-colors md:text-[0.8rem] ${isActive ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
+                        aria-current={isActive ? "location" : undefined}
+                        aria-label={`Go to ${item.label} section`}
+                        className={`group flex items-center gap-3 py-1.5 font-mono text-xs transition-colors md:text-[0.8rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 ${isActive ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
                             }`}
                     >
                         <span

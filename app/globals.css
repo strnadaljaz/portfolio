@@ -11,6 +11,28 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+a:focus-visible {
+    outline: 2px solid #6ee7b7;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    transform: translateY(-200%);
+    background: #0e0e10;
+    color: #e8e8e8;
+    outline: 2px solid #6ee7b7;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 /* subtle background grid */
 body::before {
     content: "";
@@ -38,11 +60,16 @@ body::before {
 /* ---------- reveal animations ---------- */
 
 .reveal {
-    opacity: 0.01;
-    transform: translateY(16px);
+    opacity: 1;
+    transform: none;
     transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
+}
+
+.js .reveal {
+    opacity: 0.01;
+    transform: translateY(16px);
 }
 
 .reveal.is-visible {
@@ -52,12 +79,17 @@ body::before {
 
 /* stagger helper — uporabi inline style za --delay */
 .reveal-stagger {
-    opacity: 0.01;
-    transform: translateY(12px);
+    opacity: 1;
+    transform: none;
     transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--delay, 0ms);
     will-change: opacity, transform;
+}
+
+.js .reveal-stagger {
+    opacity: 0.01;
+    transform: translateY(12px);
 }
 
 .reveal-stagger.is-visible {

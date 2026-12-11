@@ -5,7 +5,7 @@ const Avatar = ({ src, initials }: { src?: string; initials: string }) => {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                     src={src}
-                    alt="Portrait"
+                    alt="Portrait of Aljaž Strnad"
                     className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
                 />
             ) : (

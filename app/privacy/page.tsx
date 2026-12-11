@@ -8,33 +8,56 @@ export const metadata: Metadata = {
         "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
     alternates: { canonical: "/privacy" },
     robots: { index: true, follow: true },
+    openGraph: {
+        type: "website",
+        locale: "en_US",
+        url: "/privacy",
+        siteName: "Aljaž Strnad — Portfolio",
+        title: "Privacy Policy · Aljaž Strnad",
+        description:
+            "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
+        images: [
+            {
+                url: "/opengraph-image",
+                width: 1200,
+                height: 630,
+                alt: "Aljaž Strnad — Programmer and Computer Science Student",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Privacy Policy · Aljaž Strnad",
+        description:
+            "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
+        images: ["/opengraph-image"],
+    },
 };
 
 const LAST_UPDATED = "November 2026";
 
 export default function PrivacyPage() {
     return (
-        <div className="relative z-10 mx-auto max-w-[760px] px-6 py-20 md:px-8 md:py-28">
-            {/* back link */}
+        <main className="relative z-10 mx-auto max-w-[760px] px-6 py-20 md:px-8 md:py-28">
             <Link
                 href="/"
                 className="link-underline font-mono text-xs text-zinc-400 transition-colors hover:text-emerald-300"
             >
-                ← back to home
+                ← Back to the portfolio homepage
             </Link>
 
-            {/* header */}
-            <div className="mt-12 mb-6 font-mono text-[0.75rem] uppercase tracking-widest text-emerald-300">
-                privacy policy
-            </div>
-            <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight">
-                Privacy Policy
-            </h1>
-            <p className="mt-3 font-mono text-xs text-zinc-500">
-                Last updated: {LAST_UPDATED}
-            </p>
+            <header className="mt-12">
+                <p className="mb-6 font-mono text-[0.75rem] uppercase tracking-widest text-emerald-300">
+                    Privacy policy
+                </p>
+                <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight">
+                    Privacy Policy
+                </h1>
+                <p className="mt-3 font-mono text-xs text-zinc-500">
+                    Last updated: {LAST_UPDATED}
+                </p>
+            </header>
 
-            {/* content */}
             <div className="mt-12 space-y-10 text-[0.95rem] leading-relaxed text-zinc-400">
                 <Section title="1. Who is responsible">
                     <p>
@@ -165,14 +188,13 @@ export default function PrivacyPage() {
                 </Section>
             </div>
 
-            {/* footer */}
-            <div className="mt-20 border-t border-zinc-800 pt-6 font-mono text-[0.72rem] text-zinc-500">
+            <footer className="mt-20 border-t border-zinc-800 pt-6 font-mono text-[0.72rem] text-zinc-500">
                 © {currentYear} Aljaž Strnad ·{" "}
                 <Link href="/" className="link-underline hover:text-emerald-300">
-                    home
+                    Portfolio homepage
                 </Link>
-            </div>
-        </div>
+            </footer>
+        </main>
     );
 }
 

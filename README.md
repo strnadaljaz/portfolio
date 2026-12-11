@@ -7,6 +7,12 @@ Live: https://strnadaljaz.si
 
 ---
 
+## Browser agent compatibility
+
+The portfolio is read-only and has no site-specific actions or forms to expose as browser-agent tools. Standard headings, links, and page navigation are the supported interface; WebMCP is not implemented because it adds no useful capability here and remains an early-preview browser feature.
+
+---
+
 ## License — Public Domain (CC0 1.0 Universal)
 
 This project is released into the **public domain** under the

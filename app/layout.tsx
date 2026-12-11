@@ -28,11 +28,20 @@ export const metadata: Metadata = {
         siteName: "Aljaž Strnad — Portfolio",
         title: "Aljaž Strnad — Programmer & CS Student",
         description: "Full-stack developer and computer science student focused on automation, AI/ML, Next.js, Python, and FastAPI.",
+        images: [
+            {
+                url: "/opengraph-image",
+                width: 1200,
+                height: 630,
+                alt: "Aljaž Strnad — Programmer and Computer Science Student",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         title: "Aljaž Strnad — Programmer & CS Student",
         description: "Full-stack developer and computer science student focused on automation, AI/ML, Next.js, Python, and FastAPI.",
+        images: ["/opengraph-image"],
     },
     robots: {
         index: true,

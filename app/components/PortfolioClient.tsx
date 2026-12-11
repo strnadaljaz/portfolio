@@ -42,8 +42,9 @@ export default function PortfolioClient({
 
     useEffect(() => {
         const root = revealRef.current;
-        if (!root) return;
+        if (!root || !("IntersectionObserver" in window)) return;
 
+        root.classList.add("js");
         const targets = root.querySelectorAll<HTMLElement>(".reveal, .reveal-stagger");
         const observer = new IntersectionObserver(
             (entries) => {
@@ -58,7 +59,10 @@ export default function PortfolioClient({
         );
 
         targets.forEach((element) => observer.observe(element));
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            root.classList.remove("js");
+        };
     }, []);
 
     useEffect(() => {
