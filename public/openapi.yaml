@@ -34,3 +34,21 @@ paths:
             text/plain:
               schema:
                 type: string
+  /api/health:
+    get:
+      operationId: getServiceHealth
+      summary: Check service availability
+      description: Returns a simple availability status for the public portfolio service.
+      responses:
+        "200":
+          description: The service is responding.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    const: ok

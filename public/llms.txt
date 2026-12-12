@@ -12,7 +12,9 @@ The portfolio is written in English. Its homepage is a single-page profile with 
 ## Agent search
 
 - [Read-only search endpoint](https://strnadaljaz.si/.well-known/search?q={query}): GET a query in `q`; returns matching public content as Markdown with source URLs and relevance scores.
+- [API catalog](https://strnadaljaz.si/.well-known/api-catalog): RFC 9727 linkset describing the search API and its documentation and status links.
 - [OpenAPI description](https://strnadaljaz.si/openapi.yaml): machine-readable search endpoint documentation.
+- [API documentation](https://strnadaljaz.si/api-search.md): request and response behavior.
 
 ## Selected projects
 

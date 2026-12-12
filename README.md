@@ -9,7 +9,7 @@ Live: https://strnadaljaz.si
 
 ## Browser agent compatibility
 
-The portfolio is read-only and has no site-specific actions or forms to expose as browser-agent tools. Standard headings, links, page navigation, negotiated Markdown versions of the public pages, and the read-only `GET /.well-known/search?q=...` endpoint are the supported interface. Search returns Markdown excerpts, canonical source URLs, and relevance scores; its OpenAPI description is at `/openapi.yaml`. WebMCP, MCP, A2A, OAuth, and commerce protocols are not implemented because this site does not provide corresponding tools, agents, authenticated APIs, or checkout.
+The portfolio is read-only and has no site-specific actions or forms to expose as browser-agent tools. Standard headings, links, page navigation, negotiated Markdown versions of the public pages, and the read-only `GET /.well-known/search?q=...` endpoint are the supported interface. Search returns Markdown excerpts, canonical source URLs, and relevance scores; the API catalog is at `/.well-known/api-catalog`, its OpenAPI description is at `/openapi.yaml`, and its status endpoint is `/api/health`. WebMCP and MCP are not implemented: this site has no action tools or MCP transport. A2A, OAuth, and commerce protocols are also not applicable because the site does not provide an agent, authenticated APIs, or checkout.
 
 `robots.txt` permits named search and user-triggered fetch crawlers, signals that search and live AI input are permitted but training is not, and blocks explicitly named training crawlers. Production responses also publish `Content-Signal` and RFC 8288 `Link` headers. Sitemap, Markdown negotiation, response headers, JSON-LD, and the published `llms.txt` can be checked locally with:
 

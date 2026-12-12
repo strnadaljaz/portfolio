@@ -138,6 +138,26 @@ assert.match(apiCatalog.body, /^openapi: 3\.1\.1/m);
 assert.match(apiCatalog.body, /\/\.well-known\/search:/);
 assert.match(apiCatalog.body, /name: q/);
 
+const apiLinkset = await get("/.well-known/api-catalog");
+assert.equal(apiLinkset.response.status, 200);
+assert.match(
+    apiLinkset.response.headers.get("content-type") ?? "",
+    /^application\/linkset\+json\b/i
+);
+const linkset = JSON.parse(apiLinkset.body);
+assert.equal(linkset.linkset.length, 1);
+assert.equal(linkset.linkset[0].anchor, "https://strnadaljaz.si/.well-known/search");
+assert.equal(linkset.linkset[0]["service-desc"][0].href, "https://strnadaljaz.si/openapi.yaml");
+assert.equal(linkset.linkset[0]["service-doc"][0].href, "https://strnadaljaz.si/api-search.md");
+assert.equal(linkset.linkset[0].status[0].href, "https://strnadaljaz.si/api/health");
+
+const apiDocs = await get("/api-search.md");
+assert.equal(apiDocs.response.status, 200);
+assert.match(apiDocs.body, /^# Portfolio Search API/m);
+const health = await get("/api/health");
+assert.equal(health.response.status, 200);
+assert.deepEqual(JSON.parse(health.body), { status: "ok" });
+
 const search = await get("/.well-known/search?q=ISS%20Tracker");
 assert.equal(search.response.status, 200);
 assert.match(search.response.headers.get("content-type") ?? "", /^text\/markdown\b/i);
