@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 const baseUrl = new URL(
     process.argv[2] ?? process.env.AGENT_READY_BASE_URL ?? "http://127.0.0.1:3000"
@@ -157,6 +158,79 @@ assert.match(apiDocs.body, /^# Portfolio Search API/m);
 const health = await get("/api/health");
 assert.equal(health.response.status, 200);
 assert.deepEqual(JSON.parse(health.body), { status: "ok" });
+
+const serverCard = await get("/.well-known/mcp/server-card.json");
+assert.equal(serverCard.response.status, 200);
+assert.match(
+    serverCard.response.headers.get("content-type") ?? "",
+    /^application\/(?:mcp-server-card\+)?json\b/i
+);
+const card = JSON.parse(serverCard.body);
+assert.equal(card.serverInfo.name, "Aljaž Strnad Portfolio");
+assert.equal(card.serverInfo.version, "1.0.0");
+assert.equal(card.endpoint, "https://strnadaljaz.si/api/mcp");
+assert.ok(card.capabilities.tools.includes("search_portfolio"));
+
+const skillsIndexResponse = await get("/.well-known/agent-skills/index.json");
+assert.equal(skillsIndexResponse.response.status, 200);
+const skillsIndex = JSON.parse(skillsIndexResponse.body);
+assert.equal(
+    skillsIndex.$schema,
+    "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+);
+assert.equal(skillsIndex.skills.length, 1);
+const skill = skillsIndex.skills[0];
+assert.deepEqual(
+    Object.keys(skill).sort(),
+    ["description", "digest", "name", "type", "url"].sort()
+);
+assert.match(skill.digest, /^sha256:[a-f0-9]{64}$/);
+const skillArtifact = await get(new URL(skill.url).pathname);
+assert.equal(skillArtifact.response.status, 200);
+assert.equal(
+    skill.digest,
+    `sha256:${createHash("sha256").update(skillArtifact.body).digest("hex")}`
+);
+
+const ardResponse = await get("/.well-known/ai-catalog.json");
+assert.equal(ardResponse.response.status, 200);
+assert.match(ardResponse.response.headers.get("content-type") ?? "", /^application\/json\b/i);
+assert.equal(ardResponse.response.headers.get("access-control-allow-origin"), "*");
+const catalog = JSON.parse(ardResponse.body);
+assert.equal(catalog.specVersion, "1.0");
+assert.equal(catalog.host.identifier, "did:web:strnadaljaz.si");
+assert.ok(catalog.entries.length > 0);
+for (const entry of catalog.entries) {
+    assert.match(entry.identifier, /^urn:air:strnadaljaz\.si:[^:]+:[^:]+$/);
+    assert.ok(Boolean(entry.url) !== Boolean(entry.data));
+    assert.ok(entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5);
+}
+
+const mcpRequest = async (payload) => {
+    const response = await fetch(new URL("/api/mcp", origin), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+    });
+    return { response, body: await response.json() };
+};
+const initialized = await mcpRequest({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "test", version: "1" } },
+});
+assert.equal(initialized.response.status, 200);
+assert.equal(initialized.body.result.serverInfo.version, "1.0.0");
+const tools = await mcpRequest({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+assert.deepEqual(tools.body.result.tools.map(({ name }) => name), ["search_portfolio"]);
+const toolCall = await mcpRequest({
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "search_portfolio", arguments: { query: "ISS Tracker" } },
+});
+assert.match(toolCall.body.result.content[0].text, /ISS Tracker/);
 
 const search = await get("/.well-known/search?q=ISS%20Tracker");
 assert.equal(search.response.status, 200);

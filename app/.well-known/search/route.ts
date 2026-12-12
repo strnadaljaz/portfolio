@@ -1,61 +1,4 @@
-import { getMarkdownDocument } from "@/lib/markdown";
-
-const searchablePages = [
-    {
-        slug: "home",
-        title: "Aljaž Strnad — Portfolio",
-        url: "https://strnadaljaz.si",
-        content: getMarkdownDocument("home") ?? "",
-    },
-    {
-        slug: "privacy",
-        title: "Privacy Policy",
-        url: "https://strnadaljaz.si/privacy",
-        content: getMarkdownDocument("privacy") ?? "",
-    },
-];
-
-function normalizeText(value: string): string {
-    return value
-        .normalize("NFKD")
-        .replace(/\p{M}/gu, "")
-        .toLowerCase();
-}
-
-function tokenize(value: string): string[] {
-    return normalizeText(value).match(/[\p{L}\p{N}]{2,}/gu) ?? [];
-}
-
-function escapeMarkdown(value: string): string {
-    return value.replace(/[\\`*_{}[\]()#+.!|>~-]/g, "\\$&");
-}
-
-function search(query: string) {
-    const terms = [...new Set(tokenize(query))];
-    if (terms.length === 0) return [];
-
-    return searchablePages
-        .flatMap((page) =>
-            page.content
-                .split(/(?=^#{1,3}\s)/m)
-                .map((section) => {
-                    const sectionTerms = new Set(tokenize(section));
-                    const matches = terms.filter((term) => sectionTerms.has(term));
-                    if (matches.length === 0) return undefined;
-
-                    const heading = section.match(/^#{1,3}\s+(.+)$/m)?.[1];
-                    return {
-                        title: heading ?? page.title,
-                        url: page.url,
-                        content: section.trim().slice(0, 1200),
-                        score: matches.length / terms.length,
-                    };
-                })
-                .filter((result) => result !== undefined)
-        )
-        .sort((left, right) => right.score - left.score)
-        .slice(0, 5);
-}
+import { escapeSearchMarkdown, searchPortfolio } from "@/lib/portfolio-search";
 
 function markdownResponse(body: string, status = 200): Response {
     return new Response(body, {
@@ -78,10 +21,10 @@ export function GET(request: Request): Response {
         });
     }
 
-    const results = search(query);
+    const results = searchPortfolio(query);
     if (results.length === 0) {
         return markdownResponse(
-            `# Search results\n\nQuery: ${escapeMarkdown(query)}\n\nNo matching public content was found.\n`
+            `# Search results\n\nQuery: ${escapeSearchMarkdown(query)}\n\nNo matching public content was found.\n`
         );
     }
 
@@ -93,6 +36,6 @@ export function GET(request: Request): Response {
         .join("\n\n---\n\n");
 
     return markdownResponse(
-        `# Search results\n\nQuery: ${escapeMarkdown(query)}\n\n${resultMarkdown}\n`
+        `# Search results\n\nQuery: ${escapeSearchMarkdown(query)}\n\n${resultMarkdown}\n`
     );
 }

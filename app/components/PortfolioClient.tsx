@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useActive } from "@/Contexts/ActiveContext";
 import { useProgress } from "@/Contexts/ProgressContext";
+import WebMcpTools from "@/app/components/WebMcpTools";
 
 export type PortfolioData = {
     navItems: { href: string; label: string }[];
@@ -98,6 +99,7 @@ export default function PortfolioClient({
 
     return (
         <div ref={revealRef} className="contents">
+            <WebMcpTools />
             {children}
         </div>
     );
