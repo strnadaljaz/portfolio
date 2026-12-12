@@ -34,7 +34,10 @@ export const projects = [
         type: "web",
         description: "Built a webpage and web store for a local business, Kokovit.",
         tech: "Next.JS",
-        links: [],
+        links: [
+            { label: "Live site", href: "https://kokovit.si" },
+            { label: "GitHub", href: "https://github.com/strnadaljaz/kokovit" },
+        ],
     },
     // {
     //     title: "Raylib 3D Solar System",
