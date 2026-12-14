@@ -81,7 +81,7 @@ const privacyMarkdown = `# Privacy Policy
 
 Canonical URL: ${siteUrl}/privacy
 
-Last updated: November 2026
+Last updated: December 2026
 
 ## 1. Who is responsible
 
@@ -93,23 +93,23 @@ This is a static personal portfolio. It has no accounts, comments, newsletters, 
 
 The site itself does not collect names, email addresses, IP addresses in identifiable form, or other personal data through the site itself.
 
-## 3. Analytics — Vercel Analytics and Speed Insights
+## 3. Analytics — Cloudflare
 
-This site uses Vercel Analytics to count page views and referrers in aggregate, and Vercel Speed Insights to measure real-user performance metrics such as Core Web Vitals.
+This website uses the free Cloudflare Web Analytics and dashboard analytics included with its hosting plan. These tools provide aggregate information such as page views, referrers, browser and device types, approximate location, requests, performance, and security events.
 
-Neither tool uses cookies or stores persistent identifiers on visitors' devices. Visitors are counted using a hash derived from the request and rotated daily. The data is aggregated and cannot be used to identify visitors.
+Cloudflare's Web Analytics is designed to operate without advertising cookies or persistent visitor identifiers. This site does not set analytics cookies or use the collected metrics to build profiles of visitors.
 
-Because no cookies or similar technologies are used, the site does not show a cookie consent banner. Processing is based on legitimate interest (Art. 6(1)(f) GDPR) in understanding site performance and improving it.
+Some request information may still be necessary for security and rate limiting. Processing is based on legitimate interest (Art. 6(1)(f) GDPR) in operating, securing, and improving the website.
 
-## 4. Data processor — Vercel Inc.
+## 4. Data processor — Cloudflare
 
-Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA) hosts this website and provides its analytics tools. Vercel acts as a data processor.
+Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) provides hosting, content delivery, analytics, and security services for this website. Cloudflare acts as a data processor on my behalf, subject to its applicable privacy terms and data processing terms.
 
-Some data may be transferred outside the EEA. These transfers are protected by Standard Contractual Clauses included in Vercel's Data Processing Addendum, which I have accepted. See [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
+Cloudflare may process and transfer data outside the EEA. Cloudflare provides appropriate safeguards for international transfers, including contractual transfer mechanisms where required. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## 5. Server logs
 
-The hosting provider records standard technical logs (request time, path, HTTP status, user agent, and truncated IP) for security and abuse prevention. Logs are retained for a short period, are not used for profiling, and are not shared beyond the hosting provider.
+Cloudflare records standard edge request and security information (request time, URL, HTTP status, user agent, IP address, and country or approximate region) to deliver the site and protect it from abuse. Retention periods depend on the Cloudflare service and plan, and this information is not used to build personal profiles.
 
 ## 6. Your rights
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
     title: "Privacy Policy",
     description:
-        "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
+        "How this website handles data on Cloudflare, including analytics, server logs, and security.",
     alternates: { canonical: "/privacy" },
     robots: { index: true, follow: true },
     openGraph: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         siteName: "Aljaž Strnad — Portfolio",
         title: "Privacy Policy · Aljaž Strnad",
         description:
-            "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
+            "How this website handles data on Cloudflare, including analytics, server logs, and security.",
         images: [
             {
                 url: "/opengraph-image",
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Privacy Policy · Aljaž Strnad",
         description:
-            "How this website handles data: Vercel Analytics and Speed Insights, no cookies, anonymized metrics.",
+            "How this website handles data on Cloudflare, including analytics, server logs, and security.",
         images: ["/opengraph-image"],
     },
 };
 
-const LAST_UPDATED = "November 2026";
+const LAST_UPDATED = "December 2026";
 
 export default function PrivacyPage() {
     return (
@@ -88,52 +88,43 @@ export default function PrivacyPage() {
                     </p>
                 </Section>
 
-                <Section title="3. Analytics — Vercel Analytics and Speed Insights">
+                <Section title="3. Analytics — Cloudflare">
                     <p>
-                        This site uses two first-party tools provided by Vercel Inc.:
-                    </p>
-                    <ul className="mt-3 list-inside list-disc space-y-1 marker:text-zinc-600">
-                        <li>
-                            <strong className="text-zinc-200">Vercel Analytics</strong> — counts page
-                            views and referrers in aggregate.
-                        </li>
-                        <li>
-                            <strong className="text-zinc-200">Vercel Speed Insights</strong> — measures
-                            real-user performance metrics (e.g. Core Web Vitals).
-                        </li>
-                    </ul>
-                    <p className="mt-3">
-                        <strong className="text-zinc-200">Neither tool uses cookies</strong> and
-                        neither stores persistent identifiers on your device. Visitors are counted
-                        using a hash that is derived from the request and rotated daily, so it cannot
-                        be used to track you across days or across sites. The data is aggregated and
-                        cannot be used to identify you.
+                        This website uses the free Cloudflare Web Analytics and dashboard analytics
+                        included with its hosting plan. These tools provide aggregate information
+                        such as page views, referrers, browser and device types, approximate location,
+                        requests, performance, and security events.
                     </p>
                     <p className="mt-3">
-                        Because no cookies or similar technologies are used, this site does not show
-                        a cookie consent banner. The processing is based on my legitimate interest
-                        (Art. 6(1)(f) GDPR) in understanding how the site performs and improving it.
+                        Cloudflare&apos;s Web Analytics is designed to operate without advertising
+                        cookies or persistent visitor identifiers. This site does not set analytics
+                        cookies or use the collected metrics to build profiles of visitors.
+                    </p>
+                    <p className="mt-3">
+                        Some request information may still be necessary for security and rate
+                        limiting. Processing is based on my legitimate interest (Art. 6(1)(f) GDPR)
+                        in operating, securing, and improving the website.
                     </p>
                 </Section>
 
-                <Section title="4. Data processor — Vercel Inc.">
+                <Section title="4. Data processor — Cloudflare">
                     <p>
-                        Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA) hosts this
-                        website and provides the analytics tools mentioned above. Vercel acts as a
-                        data processor on my behalf.
+                        Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) provides
+                        hosting, content delivery, analytics, and security services for this website.
+                        Cloudflare acts as a data processor on my behalf, subject to its applicable
+                        privacy terms and data processing terms.
                     </p>
                     <p className="mt-3">
-                        Because Vercel is based in the United States, some data may be transferred
-                        outside the EEA. These transfers are protected by the Standard Contractual
-                        Clauses (SCCs) included in Vercel&apos;s Data Processing Addendum (DPA), which
-                        I have accepted. You can read more in{" "}
+                        Cloudflare may process and transfer data outside the EEA. Cloudflare provides
+                        appropriate safeguards for international transfers, including contractual
+                        transfer mechanisms where required. You can read more in{" "}
                         <a
-                            href="https://vercel.com/legal/privacy-policy"
+                            href="https://www.cloudflare.com/privacypolicy/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="link-underline text-zinc-100 transition-colors hover:text-emerald-300"
                         >
-                            Vercel&apos;s privacy policy
+                            Cloudflare&apos;s privacy policy
                         </a>
                         .
                     </p>
@@ -141,10 +132,11 @@ export default function PrivacyPage() {
 
                 <Section title="5. Server logs">
                     <p>
-                        Like any website, the hosting provider records standard technical logs
-                        (request time, path, HTTP status, user agent, truncated IP) for security and
-                        abuse prevention. These logs are kept for a short period, are not used for
-                        profiling, and are not shared with third parties beyond the hosting provider.
+                        Cloudflare records standard edge request and security information (request
+                        time, URL, HTTP status, user agent, IP address, and country or approximate
+                        region) to deliver the site and protect it from abuse. Retention periods
+                        depend on the Cloudflare service and plan, and this information is not used
+                        to build personal profiles.
                     </p>
                 </Section>
 
