@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
     experimental: {
         agentFeedback: true,
     },
-    cacheComponents: false,
-    partialPrefetching: true,
+    // cacheComponents: true,
+    // partialPrefetching: true,
     async headers() {
         const sharedHeaders = [
             { key: "Vary", value: "Accept" },
