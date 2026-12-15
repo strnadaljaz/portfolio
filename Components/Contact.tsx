@@ -82,6 +82,15 @@ const Contact = () => {
                     <Link href="/privacy" className="link-underline hover:text-emerald-300">
                         privacy
                     </Link>
+                    {" · "}
+                    <a
+                        href="https://github.com/strnadaljaz/portfolio"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline hover:text-emerald-300"
+                    >
+                        Site code is open source
+                    </a>
                 </footer>
             </section>
         </div>
