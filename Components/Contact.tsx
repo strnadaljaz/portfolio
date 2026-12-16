@@ -27,10 +27,10 @@ const Contact = () => {
                     <li>
                         <span className="text-zinc-500">email · </span>
                         <a
-                            href="mailto:aljaz.strnad@student.um.si"
+                            href="mailto:contact@strnadaljaz.si"
                             className="link-underline text-zinc-100 transition-colors hover:text-emerald-300"
                         >
-                            aljaz.strnad@student.um.si
+                            contact@strnadaljaz.si
                         </a>
                     </li>
                     <li>
